@@ -55,10 +55,11 @@ Where the parameters represent:
 ## 2. Implementation & Code Overview
 
 The code is hosted publicly and can be accessed via the following repository:
+
 *   *Repository URL:* [boohann/Laser-Rate-Equations-Python](https://github.com)
 
 ### Numerical Methods
-Because semiconductor laser physics operates across distinct time domains, the model sets a strict base time step (e.g., \(dt = 1\text{ ps}\) or \(10^{-13}\text{ s}\)). As a strict constraint, chosen time steps must be *approximately 100 times smaller* than the fastest active interaction timescale in the system to prevent numerical instability.
+Because semiconductor laser physics operates across distinct time domains, the model sets a strict base time step (dt = 0.1 ps}). As a strict constraint, chosen time steps must be *approximately 100 times smaller* than the fastest active interaction timescale in the system to prevent numerical instability.
 
 The algorithm formats input parameters and feeds them directly into a pre-packaged high-level integrator loop. In Python, this is executed using the `scipy.integrate.ode` solver configured with the Backward Differentiation Formula (*BDF*) method via the `vode` driver. The underlying numerical solvers run compiling frameworks written in low-level languages (C++/Fortran), allowing the simulation to execute quickly.
 
@@ -102,16 +103,20 @@ while r.successful() and r.t + dt < tEnd:
 *Note: Do not alter the integrator driver or BDF configuration matrix unless absolutely necessary for numerical convergence.*
 
 ### 3.6 Data Conversion & Visualization Output
-Transient data structures are converted from dynamic lists into 2D NumPy arrays for plotting routines. For the steady-state L-I curve output, the simulation window is extended up to $10\text{ ns}$ ($10^{-8}\text{ s}$) to ensure the cavity settles past transient behaviors into a fully stable operating condition before power values are read. The scripts extract these endpoints and post-process photon concentrations into standard optical output power values ($mW$) and quantum efficiency factors.
+Transient data structures are converted from dynamic lists to 2D NumPy arrays for plotting. For the steady-state L-I curve output, the simulation window is extended up to $10\text{ ns}$ to ensure the cavity settles past transient behaviors, into a fully stable operating condition before power values are extracted. The scripts extract these endpoints and post-process photon concentrations into standard optical output power values ($mW$) and quantum efficiency factors.
 
 ---
 
 ## 4. Extending the Model
 
 The base framework acts as a validation baseline template. You can extend the parameter matrices or scale out the system to evaluate advanced laser designs by substituting higher-order architectures into the primary derivative functions:
+
 *   Multi-population equations (e.g., separate carrier states).
+
 *   Spatially resolved multi-segment architectures.
+
 *   Traveling-Wave Models (TWM).
+
 *   Scattering Matrix Methods (SMM) to characterize advanced Distributed Feedback (DFB) or complex laser behaviors.
 
 ---
