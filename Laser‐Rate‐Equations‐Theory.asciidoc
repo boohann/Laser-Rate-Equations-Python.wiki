@@ -16,9 +16,13 @@ At its core, the system consists of **two coupled Ordinary Differential Equation
 ### Core Mathematical Model
 The system uses the specific coupled rate equations defined by Cartledge and Srinivasan (1997) to compute the dynamic state variables:
 
-\[\frac{dN(t)}{dt} = \frac{I(t)}{qV} - \frac{N(t)}{\tau_n} - g_0(N(t) - N_{th})\frac{1}{1 + \epsilon S(t)}S(t)\]
+```math
+\frac{dN(t)}{dt} = \frac{I(t)}{qV} - \frac{N(t)}{\tau_n} - g_0(N(t) - N_{th})\frac{1}{1 + \epsilon S(t)}S(t)
+```
 
-\[\frac{dS(t)}{dt} = \Gamma g_0(N(t) - N_{th})\frac{1}{1 + \epsilon S(t)}S(t) - \frac{S(t)}{\tau_p} + \frac{\Gamma \beta N(t)}{\tau_n}\]
+```math
+\frac{dS(t)}{dt} = \Gamma g_0(N(t) - N_{th})\frac{1}{1 + \epsilon S(t)}S(t) - \frac{S(t)}{\tau_p} + \frac{\Gamma \beta N(t)}{\tau_n}
+```
 
 Where the parameters represent:
 * **\(N(t)\)**: Carrier concentration (\(\text{cm}^{-3}\))
