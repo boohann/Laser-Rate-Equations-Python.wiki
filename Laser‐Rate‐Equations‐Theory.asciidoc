@@ -25,6 +25,7 @@ The system uses the specific coupled rate equations defined by Cartledge and Sri
 ```
 
 Where the parameters represent:
+
 * $N(t)$: Carrier concentration ($\text{cm}^{-3}$)
 
 * $S(t)$: Photon concentration ($\text{cm}^{-3}$)
