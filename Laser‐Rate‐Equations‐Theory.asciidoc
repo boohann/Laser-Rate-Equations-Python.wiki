@@ -9,7 +9,7 @@ This page covers the theoretical background, mathematical modeling framework, an
 This documentation provides a comprehensive guide to a functioning Python script designed to solve the laser rate-equations. The script serves as a robust baseline template that can be translated into other languages (such as MATLAB) or expanded to accommodate highly complex laser behaviors.
 
 ### The Laser Rate-Equations Overview
-The laser rate-equations model how **photon concentration (\(S\))** and **carrier concentration (\(N\))** inside a semiconductor laser cavity dynamically change over time for a given injection current (\(I\)).
+The laser rate-equations model how **photon concentration $(\(S\))$ and **carrier concentration (\(N\))** inside a semiconductor laser cavity dynamically change over time for a given injection current (\(I\)).
 
 At its core, the system consists of **two coupled Ordinary Differential Equations (ODEs)**—one tracks \(S\) and the other tracks \(N\). Every individual term within these equations represents a rate of change quantified in units of \(\text{cm}^{-3}\cdot\text{s}^{-1}\).
 
