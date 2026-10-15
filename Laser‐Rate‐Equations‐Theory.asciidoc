@@ -1,82 +1,80 @@
+# Laser Rate Equations Theory Guide
 
-Home (Sidebar Navigation)
+This page covers the theoretical background, mathematical modeling framework, and code architecture details for the laser rate-equation solver.
 
-• 1. Introduction & Theoretical Background
-• 2. Implementation & Code Overview
-• 3. Code Architecture: Section-by-Section
-• 4. Extending the Model
-• 5. Bibliography & References
+---
 
-1. Introduction & Theoretical Background
+## 1. Introduction & Theoretical Background
 
 This documentation provides a comprehensive guide to a functioning Python script designed to solve the laser rate-equations. The script serves as a robust baseline template that can be translated into other languages (such as MATLAB) or expanded to accommodate highly complex laser behaviors.
 
-The Laser Rate-Equations Overview
+### The Laser Rate-Equations Overview
+The laser rate-equations model how **photon concentration (\(S\))** and **carrier concentration (\(N\))** inside a semiconductor laser cavity dynamically change over time for a given injection current (\(I\)).
 
-The laser rate-equations model how photon concentration (\(S\)) and carrier concentration (\(N\)) inside a semiconductor laser cavity dynamically change over time for a given injection current (\(I\)).
-At its core, the system consists of two coupled Ordinary Differential Equations (ODEs)—one tracks \(S\) and the other tracks \(N\). Every individual term within these equations represents a rate of change quantified in units of \(\text{cm}^{-3}\cdot\text{s}^{-1}\).
+At its core, the system consists of **two coupled Ordinary Differential Equations (ODEs)**—one tracks \(S\) and the other tracks \(N\). Every individual term within these equations represents a rate of change quantified in units of \(\text{cm}^{-3}\cdot\text{s}^{-1}\).
 
-Core Mathematical Model
-
+### Core Mathematical Model
 The system uses the specific coupled rate equations defined by Cartledge and Srinivasan (1997) to compute the dynamic state variables:
-\(\frac{dN(t)}{dt}=\frac{I(t)}{qV}-\frac{N(t)}{\tau _{n}}-g_{0}(N(t)-N_{th})\frac{1}{1+\epsilon S(t)}S(t)\)
-\(\frac{dS(t)}{dt}=\Gamma g_{0}(N(t)-N_{th})\frac{1}{1+\epsilon S(t)}S(t)-\frac{S(t)}{\tau _{p}}+\frac{\Gamma \beta N(t)}{\tau _{n}}\)
-Where the parameters represent:
-• \(N(t)\): Carrier concentration (\(\text{cm}^{-3}\))
-• \(S(t)\): Photon concentration (\(\text{cm}^{-3}\))
-• \(I(t)\): Injection/pumping current (\(A\))
-• \(q\): Elementary electron charge (\(C\))
-• \(V\): Active region cavity volume (\(\text{cm}^{3}\))
-• \(\tau _{n}\): Carrier relaxation lifetime (\(s\))
-• \(\tau _{p}\): Photon lifetime in the cavity (\(s\))
-• \(g_{0}\): Gain slope constant (\(\text{cm}^3\cdot\text{s}^{-1}\))
-• \(N_{th}\): Threshold carrier density (\(\text{cm}^{-3}\))
-• \(\epsilon \): Gain compression factor (\(\text{cm}^{3}\))
-• \(\Gamma \): Optical confinement factor
-• \(\beta \): Spontaneous emission factor
 
-2. Implementation & Code Overview
+\[\frac{dN(t)}{dt} = \frac{I(t)}{qV} - \frac{N(t)}{\tau_n} - g_0(N(t) - N_{th})\frac{1}{1 + \epsilon S(t)}S(t)\]
+
+\[\frac{dS(t)}{dt} = \Gamma g_0(N(t) - N_{th})\frac{1}{1 + \epsilon S(t)}S(t) - \frac{S(t)}{\tau_p} + \frac{\Gamma \beta N(t)}{\tau_n}\]
+
+Where the parameters represent:
+*   **\(N(t)\)**: Carrier concentration (\(\text{cm}^{-3}\))
+*   **\(S(t)\)**: Photon concentration (\(\text{cm}^{-3}\))
+*   **\(I(t)\)**: Injection/pumping current (\(A\))
+*   **\(q\)**: Elementary electron charge (\(C\))
+*   **\(V\)**: Active region cavity volume (\(\text{cm}^3\))
+*   **\(\tau_n\)**: Carrier relaxation lifetime (\(s\))
+*   **\(\tau_p\)**: Photon lifetime in the cavity (\(s\))
+*   **\(g_0\)**: Gain slope constant (\(\text{cm}^3\cdot\text{s}^{-1}\))
+*   **\(N_{th}\)**: Threshold carrier density (\(\text{cm}^{-3}\))
+*   **\(\epsilon\)**: Gain compression factor (\(\text{cm}^3\))
+*   **\(\Gamma\)**: Optical confinement factor
+*   **\(\beta\)**: Spontaneous emission factor
+
+---
+
+## 2. Implementation & Code Overview
 
 The code is hosted publicly and can be accessed via the following repository:
-• Repository URL: boohann/Laser-Rate-Equations-Python
+*   **Repository URL:** [boohann/Laser-Rate-Equations-Python](https://github.com)
 
-Numerical Methods
+### Numerical Methods
+Because semiconductor laser physics operates across distinct time domains, the model sets a strict base time step (e.g., \(dt = 1\text{ ps}\) or \(10^{-13}\text{ s}\)). As a strict constraint, chosen time steps must be **approximately 100 times smaller** than the fastest active interaction timeline in the system to prevent numerical instability.
 
-Because semiconductor laser physics operates across distinct time domains, the model sets a strict base time step (e.g., \(dt = 1\text{ ps}\) or \(10^{-13}\text{ s}\)). As a strict constraint, chosen time steps must be approximately 100 times smaller than the fastest active interaction timeline in the system to prevent numerical instability.
-The algorithm formats input parameters and feeds them directly into a pre-packaged high-level integrator loop. In Python, this is executed using the scipy.integrate.ode solver configured with the Backward Differentiation Formula (BDF) method via the vode driver. The underlying numerical solvers run compiling frameworks written in low-level languages (C++/Fortran), allowing the simulation to execute quickly.
+The algorithm formats input parameters and feeds them directly into a pre-packaged high-level integrator loop. In Python, this is executed using the `scipy.integrate.ode` solver configured with the Backward Differentiation Formula (**BDF**) method via the `vode` driver. The underlying numerical solvers run compiling frameworks written in low-level languages (C++/Fortran), allowing the simulation to execute quickly.
 
-3. Code Architecture: Section-by-Section
+---
+
+## 3. Code Architecture: Section-by-Section
 
 The codebase is split into specific execution blocks:
 
-3.1 Library Registration
-
+### 3.1 Library Registration
 Python requires explicit dependency setup at the very top of your script file:
-python
+```python
 from scipy.integrate import ode
 import numpy as np
 import matplotlib.pyplot as plt
-Use code with caution.
+```
 
-3.2 Mode Selection
-
+### 3.2 Mode Selection
 The script features an operational flag switch to toggle between two execution regimes:
-• Mode 0 (Dynamic Trace): Runs the solver for a single static injection current over a timeline (typically up to \(1\text{ ns}\) or \(10^{-9}\text{ s}\)) to map out transient dynamics and relaxation oscillations.
-• Mode 1 (Steady-State L-I Curve): Repeatedly calls the numerical solver across a stepped range of currents (e.g., \(0 \rightarrow 50\text{ mA}\)) to output stable Light-Current (\(L-I\)) curve values.
+*   **Mode 0 (Dynamic Trace):** Runs the solver for a single static injection current over a timeline (typically up to \(1\text{ ns}\) or \(10^{-9}\text{ s}\)) to map out transient dynamics and relaxation oscillations.
+*   **Mode 1 (Steady-State L-I Curve):** Repeatedly calls the numerical solver across a stepped range of currents (e.g., \(0 \rightarrow 50\text{ mA}\)) to output stable Light-Current (\(L-I\)) curve values.
 
-3.3 Target Arrays & Configuration Data
-
+### 3.3 Target Arrays & Configuration Data
 Empty lists are instantiated at the start of runtime to log the simulation data arrays (\(N\), \(S\), \(T\), \(N_{end}\), \(S_{end}\)) for downstream post-processing, saving, or visualization. Physical variables (\(q, V, \tau_n, g_0,\) etc.) are isolated in this block for effortless configuration management.
 
-3.4 Core Function Definitions
+### 3.4 Core Function Definitions
+*   `laser_rates(t, y, p)`: Encapsulates the differential rate equations (`dy[0]` and `dy[1]`) representing \(\frac{dN}{dt}\) and \(\frac{dS}{dt}\).
+*   `call_solv(x)`: Wraps the loop initialization routines to automate solver execution sequentially during swept-current analyses. Global variables update state limits continuously.
 
-• laser_rates(t, y, p): Encapsulates the differential rate equations (\(dy[0]\) and \(dy[1]\)) representing \(\frac{dN}{dt}\) and \(\frac{dS}{dt}\).
-• call_solv(x): Wraps the loop initialization routines to automate solver execution sequentially during swept-current analyses. Global variables update state limits continuously.
-
-3.5 The Integrator Loop
-
+### 3.5 The Integrator Loop
 The engine initializes time bounds (\(t_0=0, t_{end}=10^{-8}\text{ s}\)) and initial boundary value states (\(y_0 = [10^{16}, 0]\)). It then structures the operational loop parameters:
-python
+```python
 r = ode(laser_rates).set_integrator('vode', method='bdf')
 r.set_f_params(p).set_initial_value(y0, t0)
 
@@ -84,23 +82,25 @@ while r.successful() and r.t + dt < tEnd:
     r.integrate(r.t + dt)
     Y.append(r.y)
     T.append(r.t)
-Use code with caution.
-Note: Do not alter the integrator driver or BDF configuration matrix unless absolutely necessary for numerical convergence.
+```
+*Note: Do not alter the integrator driver or BDF configuration matrix unless absolutely necessary for numerical convergence.*
 
-3.6 Data Conversion & Visualization Output
+### 3.6 Data Conversion & Visualization Output
+Transient data structures are converted from dynamic lists into 2D NumPy arrays for plotting routines. For the steady-state L-I curve output, the simulation window is extended up to $10\text{ ns}$ ($10^{-8}\text{ s}$) to ensure the cavity settles past transient behaviors into a fully stable operating condition before power values are read. The scripts extract these endpoints and post-process photon concentrations into standard optical output power values ($mW$) and quantum efficiency factors.
 
-Transient data structures are converted from dynamic lists into 2D NumPy arrays for plotting routines. For the steady-state L-I curve output, the simulation window is extended up to \(10\text{ ns}\) (\(10^{-8}\text{ s}\)) to ensure the cavity settles past transient behaviors into a fully stable operating condition before power values are read. The scripts extract these endpoints and post-process photon concentrations into standard optical output power values (\(mW\)) and quantum efficiency factors.
+---
 
-4. Extending the Model
+## 4. Extending the Model
 
 The base framework acts as a validation baseline template. You can extend the parameter matrices or scale out the system to evaluate advanced laser designs by substituting higher-order architectures into the primary derivative functions:
-• Multi-population equations (e.g., separate carrier states).
-• Spatially resolved multi-segment architectures.
-• Traveling-Wave Models (TWM).
-• Scattering Matrix Methods (SMM) to characterize advanced Distributed Feedback (DFB) or complex laser behaviors.
+*   Multi-population equations (e.g., separate carrier states).
+*   Spatially resolved multi-segment architectures.
+*   Traveling-Wave Models (TWM).
+*   Scattering Matrix Methods (SMM) to characterize advanced Distributed Feedback (DFB) or complex laser behaviors.
 
-5. Bibliography & References
+---
 
-• Buus, J., M. Amann, and D. J. Blumenthal (2010). Fundamental Laser Diode Characteristics. Wiley-IEEE Press, pp. 7–41. ISBN: 0471208167. DOI: 10.1109/9780470546758.ch2.
-• Cartledge, J. C., and R. C. Srinivasan (1997). "Extraction of DFB laser rate equation parameters for system simulation purposes". Journal of Lightwave Technology, Vol. 15, No. 5, pp. 852–860. ISSN: 1558-2213. DOI: 10.1109/50.580827.
+## 5. Bibliography & References
 
+*   **Buus, J., M. Amann, and D. J. Blumenthal (2010).** *Fundamental Laser Diode Characteristics*. Wiley-IEEE Press, pp. 7–41. ISBN: 0471208167. DOI: 10.1109/9780470546758.ch2.
+*   **Cartledge, J. C., and R. C. Srinivasan (1997).** "Extraction of DFB laser rate equation parameters for system simulation purposes". *Journal of Lightwave Technology*, Vol. 15, No. 5, pp. 852–860. ISSN: 1558-2213. DOI: 10.1109/50.580827.
