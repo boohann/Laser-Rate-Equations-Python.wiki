@@ -25,17 +25,28 @@ The system uses the specific coupled rate equations defined by Cartledge and Sri
 ```
 
 Where the parameters represent:
-* $N(t)$: Carrier concentration (\(\text{cm}^{-3}\)) \\
+* $N(t)$: Carrier concentration (\(\text{cm}^{-3}\))
+
 * $S(t)$: Photon concentration (\(\text{cm}^{-3}\)) \\
+
 * $I(t)$: Injection/pumping current ($A$)
+
 * $q$: Elementary electron charge ($C$)
+
 * $V$: Active region cavity volume (\(\text{cm}^3\))
+
 * $\tau_n$: Carrier relaxation lifetime ($s$)
+
 * $\tau_p$: Photon lifetime in the cavity ($s$)
+
 * $g_0$: Gain slope constant (\(\text{cm}^3$\cdot$\text{s}^{-1}\))
+
 * $N_{th}$: Threshold carrier density (\(\text{cm}^{-3}\))
+
 * $\epsilon$: Gain compression factor (\(\text{cm}^3\))
+
 * $\Gamma$: Optical confinement factor
+
 * $\beta$: Spontaneous emission factor
 
 ---
