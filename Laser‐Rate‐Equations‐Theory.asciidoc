@@ -9,7 +9,7 @@ This page covers the theoretical background, mathematical modeling framework, an
 This documentation provides a comprehensive guide to the accompanying Python script that solves the laser rate equations. The script serves as a robust baseline template that can be translated into other languages (such as MATLAB) or expanded to accommodate more complex laser behaviors.
 
 ### The Laser Rate-Equations Overview
-The laser rate-equations model how photon concentration, $*S*$, and carrier concentration, *$N$*, inside a semiconductor laser cavity dynamically change over time for a given injection current, *$I$*.
+The laser rate-equations model how photon concentration, *$S$*, and carrier concentration, *$N$*, inside a semiconductor laser cavity dynamically change over time for a given injection current, *$I$*.
 
 At its core, the system consists of two coupled Ordinary Differential Equations (ODEs)--—one tracks $S(t)$ and the other tracks $N(t)$. Each individual term within these equations represents a rate of change quantified in units of $\text{cm}^3$ $\cdot$ $\text{s}^{-1}$.
 
@@ -55,12 +55,12 @@ Where the parameters represent:
 ## 2. Implementation & Code Overview
 
 The code is hosted publicly and can be accessed via the following repository:
-*   **Repository URL:** [boohann/Laser-Rate-Equations-Python](https://github.com)
+*   *Repository URL:* [boohann/Laser-Rate-Equations-Python](https://github.com)
 
 ### Numerical Methods
-Because semiconductor laser physics operates across distinct time domains, the model sets a strict base time step (e.g., \(dt = 1\text{ ps}\) or \(10^{-13}\text{ s}\)). As a strict constraint, chosen time steps must be **approximately 100 times smaller** than the fastest active interaction timeline in the system to prevent numerical instability.
+Because semiconductor laser physics operates across distinct time domains, the model sets a strict base time step (e.g., \(dt = 1\text{ ps}\) or \(10^{-13}\text{ s}\)). As a strict constraint, chosen time steps must be *approximately 100 times smaller* than the fastest active interaction timescale in the system to prevent numerical instability.
 
-The algorithm formats input parameters and feeds them directly into a pre-packaged high-level integrator loop. In Python, this is executed using the `scipy.integrate.ode` solver configured with the Backward Differentiation Formula (**BDF**) method via the `vode` driver. The underlying numerical solvers run compiling frameworks written in low-level languages (C++/Fortran), allowing the simulation to execute quickly.
+The algorithm formats input parameters and feeds them directly into a pre-packaged high-level integrator loop. In Python, this is executed using the `scipy.integrate.ode` solver configured with the Backward Differentiation Formula (*BDF*) method via the `vode` driver. The underlying numerical solvers run compiling frameworks written in low-level languages (C++/Fortran), allowing the simulation to execute quickly.
 
 ---
 
