@@ -21,18 +21,18 @@ The system uses the specific coupled rate equations defined by Cartledge and Sri
 \[\frac{dS(t)}{dt} = \Gamma g_0(N(t) - N_{th})\frac{1}{1 + \epsilon S(t)}S(t) - \frac{S(t)}{\tau_p} + \frac{\Gamma \beta N(t)}{\tau_n}\]
 
 Where the parameters represent:
-*   **\(N(t)\)**: Carrier concentration (\(\text{cm}^{-3}\))
-*   **\(S(t)\)**: Photon concentration (\(\text{cm}^{-3}\))
-*   **\(I(t)\)**: Injection/pumping current (\(A\))
-*   **\(q\)**: Elementary electron charge (\(C\))
-*   **\(V\)**: Active region cavity volume (\(\text{cm}^3\))
-*   **\(\tau_n\)**: Carrier relaxation lifetime (\(s\))
-*   **\(\tau_p\)**: Photon lifetime in the cavity (\(s\))
-*   **\(g_0\)**: Gain slope constant (\(\text{cm}^3\cdot\text{s}^{-1}\))
-*   **\(N_{th}\)**: Threshold carrier density (\(\text{cm}^{-3}\))
-*   **\(\epsilon\)**: Gain compression factor (\(\text{cm}^3\))
-*   **\(\Gamma\)**: Optical confinement factor
-*   **\(\beta\)**: Spontaneous emission factor
+* **\(N(t)\)**: Carrier concentration (\(\text{cm}^{-3}\))
+* **\(S(t)\)**: Photon concentration (\(\text{cm}^{-3}\))
+* **\(I(t)\)**: Injection/pumping current (\(A\))
+* **\(q\)**: Elementary electron charge (\(C\))
+* **\(V\)**: Active region cavity volume (\(\text{cm}^3\))
+* **\(\tau_n\)**: Carrier relaxation lifetime (\(s\))
+* **\(\tau_p\)**: Photon lifetime in the cavity (\(s\))
+* **\(g_0\)**: Gain slope constant (\(\text{cm}^3\cdot\text{s}^{-1}\))
+* **\(N_{th}\)**: Threshold carrier density (\(\text{cm}^{-3}\))
+* **\(\epsilon\)**: Gain compression factor (\(\text{cm}^3\))
+* **\(\Gamma\)**: Optical confinement factor
+* **\(\beta\)**: Spontaneous emission factor
 
 ---
 
@@ -69,7 +69,7 @@ The script features an operational flag switch to toggle between two execution r
 Empty lists are instantiated at the start of runtime to log the simulation data arrays (\(N\), \(S\), \(T\), \(N_{end}\), \(S_{end}\)) for downstream post-processing, saving, or visualization. Physical variables (\(q, V, \tau_n, g_0,\) etc.) are isolated in this block for effortless configuration management.
 
 ### 3.4 Core Function Definitions
-*   `laser_rates(t, y, p)`: Encapsulates the differential rate equations (`dy[0]` and `dy[1]`) representing \(\frac{dN}{dt}\) and \(\frac{dS}{dt}\).
+*   `laser_rates(t, y, p)`: Encapsulates the differential rate equations (`dy` and `dy`) representing \(\frac{dN}{dt}\) and \(\frac{dS}{dt}\).
 *   `call_solv(x)`: Wraps the loop initialization routines to automate solver execution sequentially during swept-current analyses. Global variables update state limits continuously.
 
 ### 3.5 The Integrator Loop
