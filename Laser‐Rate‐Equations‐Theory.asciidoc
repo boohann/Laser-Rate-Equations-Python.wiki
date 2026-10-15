@@ -6,12 +6,12 @@ This page covers the theoretical background, mathematical modeling framework, an
 
 ## 1. Introduction & Theoretical Background
 
-This documentation provides a comprehensive guide to a functioning Python script designed to solve the laser rate-equations. The script serves as a robust baseline template that can be translated into other languages (such as MATLAB) or expanded to accommodate highly complex laser behaviors.
+This documentation provides a comprehensive guide to the accompanying Python script that solves the laser rate equations. The script serves as a robust baseline template that can be translated into other languages (such as MATLAB) or expanded to accommodate more complex laser behaviors.
 
 ### The Laser Rate-Equations Overview
-The laser rate-equations model how photon concentration, $S$, and carrier concentration, $N$, inside a semiconductor laser cavity dynamically change over time for a given injection current $I$.
+The laser rate-equations model how photon concentration, $S$, and carrier concentration, $N$, inside a semiconductor laser cavity dynamically change over time for a given injection current, $I$.
 
-At its core, the system consists of **two coupled Ordinary Differential Equations (ODEs)**—one tracks \(S\) and the other tracks \(N\). Every individual term within these equations represents a rate of change quantified in units of \(\text{cm}^{-3}\cdot\text{s}^{-1}\).
+At its core, the system consists of two coupled Ordinary Differential Equations (ODEs)--—one tracks $S(t)$ and the other tracks $N(t)$. Each individual term within these equations represents a rate of change quantified in units of ($text{cm}^{-3}\cdot\text{s}^{-1}$).
 
 ### Core Mathematical Model
 The system uses the specific coupled rate equations defined by Cartledge and Srinivasan (1997) to compute the dynamic state variables:
@@ -26,25 +26,25 @@ The system uses the specific coupled rate equations defined by Cartledge and Sri
 
 Where the parameters represent:
 
-* $N(t)$: Carrier concentration $\text{cm}^{-3}$
+* $N(t)$: Carrier concentration ($\text{cm}^{-3}$)
 
-* $S(t)$: Photon concentration (\(\text{cm}^{-3}\)) \\
+* $S(t)$: Photon concentration ($\text{cm}^{-3}$)
 
 * $I(t)$: Injection/pumping current ($A$)
 
 * $q$: Elementary electron charge ($C$)
 
-* $V$: Active region cavity volume (\(\text{cm}^3\))
+* $V$: Active region cavity volume ($\text{cm}^3$)
 
 * $\tau_n$: Carrier relaxation lifetime ($s$)
 
 * $\tau_p$: Photon lifetime in the cavity ($s$)
 
-* $g_0$: Gain slope constant (\(\text{cm}^3$\cdot$\text{s}^{-1}\))
+* $g_0$: Gain slope constant ($text{cm}^3\cdot\text{s}^{-1}$)
 
-* $N_{th}$: Threshold carrier density (\(\text{cm}^{-3}\))
+* $N_{th}$: Threshold carrier density ($\text{cm}^{-3}$)
 
-* $\epsilon$: Gain compression factor (\(\text{cm}^3\))
+* $\epsilon$: Gain compression factor ($\text{cm}^3$)
 
 * $\Gamma$: Optical confinement factor
 
