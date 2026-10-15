@@ -25,8 +25,8 @@ The system uses the specific coupled rate equations defined by Cartledge and Sri
 ```
 
 Where the parameters represent:
-* $N(t)$: Carrier concentration (\(\text{cm}^{-3}\))
-* $S(t)$: Photon concentration (\(\text{cm}^{-3}\))
+* $N(t)$: Carrier concentration (\(\text{cm}^{-3}\)) \\
+* $S(t)$: Photon concentration (\(\text{cm}^{-3}\)) \\
 * $I(t)$: Injection/pumping current ($A$)
 * $q$: Elementary electron charge ($C$)
 * $V$: Active region cavity volume (\(\text{cm}^3\))
