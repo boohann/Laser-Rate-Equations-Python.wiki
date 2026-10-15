@@ -11,7 +11,7 @@ This documentation provides a comprehensive guide to the accompanying Python scr
 ### The Laser Rate-Equations Overview
 The laser rate-equations model how photon concentration, $S$, and carrier concentration, $N$, inside a semiconductor laser cavity dynamically change over time for a given injection current, $I$.
 
-At its core, the system consists of two coupled Ordinary Differential Equations (ODEs)--—one tracks $S(t)$ and the other tracks $N(t)$. Each individual term within these equations represents a rate of change quantified in units of ($text{cm}^{-3}\cdot\text{s}^{-1}$).
+At its core, the system consists of two coupled Ordinary Differential Equations (ODEs)--—one tracks $S(t)$ and the other tracks $N(t)$. Each individual term within these equations represents a rate of change quantified in units of $\text{cm}^3$ $\cdot$ $\text{s}^{-1}$.
 
 ### Core Mathematical Model
 The system uses the specific coupled rate equations defined by Cartledge and Srinivasan (1997) to compute the dynamic state variables:
