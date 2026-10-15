@@ -21,7 +21,7 @@ The system uses the specific coupled rate equations defined by Cartledge and Sri
 ```
 
 ```math
-\frac{dS(t)}{dt} = \Gamma g_0(N(t) - N_{th})\frac{1}{1 + \epsilon S(t)}S(t) - \frac{S(t)}{\tau_p} + \frac{\Gamma \beta N(t)}{\tau_n}
+\frac{dS(t)}{dt} = \Gamma g_0(N(t) - N_{th})\frac{1}{1 + \epsilon S(t)}S(t) + \frac{\Gamma \beta N(t)}{\tau_n} - \frac{S(t)}{\tau_p}
 ```
 
 Where the parameters represent:
