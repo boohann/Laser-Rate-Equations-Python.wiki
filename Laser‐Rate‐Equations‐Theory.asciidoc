@@ -50,10 +50,12 @@ Where the parameters represent:
 
 The photon lifetime consists of two components in a 1D cavity calculation: loss from the mirrors and loss from the material, $\tau_p=\tau_m+\tau_{\alpha}$:
 
-* $\tau_m=\frac{L}{c}\ln(\frac{1}{r_l*r_l})$
-
-* $\tau_{\alpha}=\frac{1}{c\alpha}$
----
+```math
+ \tau_m=\frac{L}{c}\ln(\frac{1}{r_l*r_l})
+```
+```math
+$\tau_{\alpha}=\frac{1}{c\alpha}$
+```
 
 ## 2. Implementation & Code Overview
 
