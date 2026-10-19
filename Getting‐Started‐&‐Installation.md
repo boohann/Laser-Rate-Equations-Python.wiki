@@ -58,3 +58,17 @@ To compute and map the stable operating power limits against variable input inje
 
 ## 📘 Documentation Navigation
 * To understand the underlying physics, coupled ODE systems, and parameter definitions, visit the [Laser Rate Equations Theory Guide](Laser-Rate-Equations-Theory).
+
+
+## 2. Implementation & Code Overview
+
+The code is hosted publicly and can be accessed via the following repository:
+
+*   *Repository URL:* [boohann/Laser-Rate-Equations-Python](https://github.com)
+
+### Numerical Methods
+Because semiconductor laser physics operates across distinct time domains, the model sets a strict base time step (dt = 0.1 ps}). As a strict constraint, chosen time steps must be *approximately 100 times smaller* than the fastest active interaction timescale in the system to prevent numerical instability.
+
+The algorithm formats input parameters and feeds them directly into a pre-packaged high-level integrator loop. In Python, this is executed using the `scipy.integrate.ode` solver configured with the Backward Differentiation Formula (*BDF*) method via the `vode` driver. The underlying numerical solvers run on compiled frameworks written in low-level languages (C++/Fortran), allowing the simulation to execute quickly.
+
+---
