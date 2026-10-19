@@ -134,10 +134,11 @@ The base framework acts as a validation baseline template. You can extend the pa
 
 ---
 
-## 4. Bibliography & References
+### 4. Bibliography & References
 
-*   **Agrawal, G. P. (2010).** *Fiber-Optic Communication Systems*. 4th ed., Wiley-Interscience, Chap. 3. ISBN: 9780470505120.
-*   **Buus, J., M. Amann, and D. J. Blumenthal (2010).** *Fundamental Laser Diode Characteristics*. Wiley-IEEE Press, pp. 7–41. ISBN: 0471208167. DOI: 10.1109/9780470546758.ch2.
-*   **Cartledge, J. C., and R. C. Srinivasan (1997).** "Extraction of DFB laser rate equation parameters for system simulation purposes". *Journal of Lightwave Technology*, Vol. 15, No. 5, pp. 852–860. ISSN: 1558-2213. DOI: 10.1109/50.580827.
+1.  **Agrawal, G. P. (2010).** *Fiber-Optic Communication Systems*. 4th ed., Wiley-Interscience, Chap. 3. ISBN: 9780470505120.
+2.  **Buus, J., M. Amann, and D. J. Blumenthal (2010).** *Fundamental Laser Diode Characteristics*. Wiley-IEEE Press, pp. 7–41. ISBN: 0471208167. DOI: 10.1109/9780470546758.ch2.
+3.  **Cartledge, J. C., and R. C. Srinivasan (1997).** "Extraction of DFB laser rate equation parameters for system simulation purposes". *Journal of Lightwave Technology*, Vol. 15, No. 5, pp. 852–860. ISSN: 1558-2213. DOI: 10.1109/50.580827.
+
 
 
