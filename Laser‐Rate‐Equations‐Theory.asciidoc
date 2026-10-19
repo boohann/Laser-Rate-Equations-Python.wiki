@@ -9,10 +9,10 @@ This page covers the theoretical background, mathematical modeling framework, an
 This documentation provides a brief overview of the model used in the accompanying Python script that solves the laser rate equations. 
 
 ### The Laser Rate-Equations Overview
-The laser rate-equations model how photon concentration, *$S$*, and carrier concentration, *$N$*, inside a semiconductor laser cavity evolve over time for a given injection current, *$I$*. At its core, the system consists of two coupled Ordinary Differential Equations (ODEs). One tracks $\fraq{dS}{dt}$ and the other tracks $\fraq{dN}{dt}$. Each individual term within these equations represents a rate of change quantified in units of $\text{cm}^3$ $\cdot$ $\text{s}^{-1}$. What is not evident in the code is the 2D output matrix of $S(t)$ and $N(t)$ for each time step the differential equations reach for an input.
+The laser rate-equations model how photon concentration, *$S$*, and carrier concentration, *$N$*, inside a semiconductor laser cavity evolve over time for a given injection current, *$I$*. At its core, the system consists of two coupled Ordinary Differential Equations (ODEs). One tracks $\frac{dS}{dt}$ and the other tracks $\frac{dN}{dt}$. Each individual term within these equations represents a rate of change quantified in units of $\text{cm}^3$ $\cdot$ $\text{s}^{-1}$. What is not evident in the code is the 2D output matrix of $S(t)$ and $N(t)$ for each time step the differential equations reach for an input.
 
 ### Core Mathematical Model
-The system uses this specific coupled rate equations to compute the dynamic state variables:
+The system uses these specific rate equations to compute the dynamic state variables:
 
 ```math
 \frac{dN(t)}{dt} = \frac{I(t)}{qV} - \frac{N(t)}{\tau_n} - g_0(N(t) - N_{th})\frac{1}{1 + \epsilon S(t)}S(t)
