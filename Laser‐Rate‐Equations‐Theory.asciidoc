@@ -66,7 +66,13 @@ Where the parameters represent:
 
 * $c$ is the speed of light
 
-It is through the mirror loss equation the cavity length and facet reflectivity can be introduced into the 1D lumped model.
+It is through the mirror loss equation that the cavity length and facet reflectivity can be introduced into the 1D lumped model.
+$N_{th}$ is the treshold carrier density, and can be derived from the transparency carrier density, $N_{tr}$:
+
+
+```math
+N_{th} = N_{tr}+\frac{1}{\alpha\tau_p\Gamma}
+```
 
 ## 2. Implementation & Code Overview
 
