@@ -56,6 +56,15 @@ The photon lifetime consists of two components in a 1D cavity calculation: loss 
 ```math
 \tau_{\alpha}=\frac{1}{c\alpha}
 ```
+Where the parameters represent:
+
+* $L$ is the cavity length
+
+* $r_l$ and $r_r$ are the left and right facet amplitude reflectivities
+
+* $\alpha$ is the material loss
+
+* $c$ is the speed of light
 
 ## 2. Implementation & Code Overview
 
