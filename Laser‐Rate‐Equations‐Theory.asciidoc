@@ -51,7 +51,7 @@ Where the parameters represent:
 The photon lifetime consists of two components in a 1D cavity calculation: loss from the mirrors and loss from the material, $\tau_p=\tau_m+\tau_{\alpha}$:
 
 ```math
- \tau_m=\frac{L}{c}\ln(\frac{1}{r_lr_l})
+ \tau_m=\frac{L}{c}\ln\(\frac{1}{r_lr_l}\)
 ```
 ```math
 \tau_{\alpha}=\frac{1}{c\alpha}
@@ -65,6 +65,8 @@ Where the parameters represent:
 * $\alpha$ is the material loss
 
 * $c$ is the speed of light
+
+It is through the mirror loss equation the cavity length and facet reflectivity can be introduced into the 1D lumped model.
 
 ## 2. Implementation & Code Overview
 
