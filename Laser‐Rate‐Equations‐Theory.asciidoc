@@ -14,7 +14,7 @@ This documentation provides a brief overview of the lumped 1D laser rate equatio
 The laser rate-equations model how photon concentration, *$S$*, and carrier concentration, *$N$*, inside a semiconductor laser cavity evolve over time for a given injection current, *$I$*. At its core, the system consists of two coupled Ordinary Differential Equations (ODEs). One tracks $\frac{dS}{dt}$ and the other tracks $\frac{dN}{dt}$. Each individual term within these equations represents a rate of change quantified in units of $\text{cm}^3$ $\cdot$ $\text{s}^{-1}$. What is not evident in the code is the 2D output matrix of $S(t)$ and $N(t)$ for each time step the differential equations reach for an input. The unit of *$cm$* is used instead of *$m$* and *$\mu m$*, as keeping to one unit reduces the chances of errors.
 
 ### Core Mathematical Model
-The system uses these specific rate equations to compute the dynamic state variables:
+The system uses these specific rate equations to compute the dynamic state variables [1][2]:
 
 ```math
 \frac{dN(t)}{dt} = \frac{I(t)}{qV} - \frac{N(t)}{\tau_n} - g_0(N(t) - N_{th})\frac{1}{1 + \epsilon S(t)}S(t)
@@ -69,7 +69,7 @@ Where the parameters represent:
 * $c$ is the speed of light $cm\cdot s^{-1}$
 
 It is through the mirror loss equation that the cavity length and facet reflectivity can be introduced into the 1D lumped model.
-*$N_{th}$* is the threshold carrier density, and can be derived from the transparency carrier density, *$N_{tr}$*:
+*$N_{th}$* is the threshold carrier density [3][4], and can be derived from the transparency carrier density, *$N_{tr}$*:
 
 
 ```math
@@ -135,10 +135,11 @@ The base framework acts as a validation baseline template. You can extend the pa
 ---
 
 ### 4. Bibliography & References
+1.  **Buus, J., M. Amann, and D. J. Blumenthal (2010).** *Fundamental Laser Diode Characteristics*. Wiley-IEEE Press, pp. 7–41. ISBN: 0471208167. DOI: 10.1109/9780470546758.ch2.
+2.  **Cartledge, J. C., and R. C. Srinivasan (1997).** "Extraction of DFB laser rate equation parameters for system simulation purposes". *Journal of Lightwave Technology*, Vol. 15, No. 5, pp. 852–860. ISSN: 1558-2213. DOI: 10.1109/50.580827.
+3.  **Agrawal, G. P. (2010).** *Fiber-Optic Communication Systems*. 4th ed., Wiley-Interscience, Chap. 3. ISBN: 9780470505120.
+4.  **Bernard, M. G. A., and G. Duraffourg (1961).** "Laser conditions in semiconductors". *Physica Status Solidi (b)*, Vol. 1, No. 7, pp. 699–703. DOI: 10.1002/pssb.19610010703.
 
-1.  **Agrawal, G. P. (2010).** *Fiber-Optic Communication Systems*. 4th ed., Wiley-Interscience, Chap. 3. ISBN: 9780470505120.
-2.  **Buus, J., M. Amann, and D. J. Blumenthal (2010).** *Fundamental Laser Diode Characteristics*. Wiley-IEEE Press, pp. 7–41. ISBN: 0471208167. DOI: 10.1109/9780470546758.ch2.
-3.  **Cartledge, J. C., and R. C. Srinivasan (1997).** "Extraction of DFB laser rate equation parameters for system simulation purposes". *Journal of Lightwave Technology*, Vol. 15, No. 5, pp. 852–860. ISSN: 1558-2213. DOI: 10.1109/50.580827.
 
 
 
