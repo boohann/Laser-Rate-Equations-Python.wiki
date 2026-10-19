@@ -11,7 +11,7 @@ This page covers the theoretical background, mathematical modeling framework, an
 This documentation provides a brief overview of the lumped 1D laser rate equations model used in the accompanying Python script. 
 
 ### The Laser Rate-Equations Overview
-The laser rate-equations model how photon concentration, *$S$*, and carrier concentration, *$N$*, inside a semiconductor laser cavity evolve over time for a given injection current, *$I$*. At its core, the system consists of two coupled Ordinary Differential Equations (ODEs). One tracks $\frac{dS}{dt}$ and the other tracks $\frac{dN}{dt}$. Each individual term within these equations represents a rate of change quantified in units of $\text{cm}^3$ $\cdot$ $\text{s}^{-1}$. What is not evident in the code is the 2D output matrix of $S(t)$ and $N(t)$ for each time step the differential equations reach for an input.
+The laser rate-equations model how photon concentration, *$S$*, and carrier concentration, *$N$*, inside a semiconductor laser cavity evolve over time for a given injection current, *$I$*. At its core, the system consists of two coupled Ordinary Differential Equations (ODEs). One tracks $\frac{dS}{dt}$ and the other tracks $\frac{dN}{dt}$. Each individual term within these equations represents a rate of change quantified in units of $\text{cm}^3$ $\cdot$ $\text{s}^{-1}$. What is not evident in the code is the 2D output matrix of $S(t)$ and $N(t)$ for each time step the differential equations reach for an input. The unit of *$cm$* is used instead of *$m$* and *$\mu m$*, as keeping to one unit reduces the chances of errors.
 
 ### Core Mathematical Model
 The system uses these specific rate equations to compute the dynamic state variables:
@@ -60,34 +60,23 @@ The photon lifetime consists of two components in a 1D cavity calculation: loss 
 ```
 Where the parameters represent:
 
-* $L$ is the cavity length
+* $L$ is the cavity length ($cm$)
 
 * $r_l$ and $r_r$ are the left and right facet amplitude reflectivities
 
-* $\alpha$ is the material loss
+* $\alpha$ is the material loss ($cm^{-1}$)
 
-* $c$ is the speed of light
+* $c$ is the speed of light $cm\cdot s^{-1}$
 
 It is through the mirror loss equation that the cavity length and facet reflectivity can be introduced into the 1D lumped model.
-$N_{th}$ is the treshold carrier density, and can be derived from the transparency carrier density, $N_{tr}$:
+*$N_{th}$* is the threshold carrier density, and can be derived from the transparency carrier density, *$N_{tr}$*:
 
 
 ```math
 N_{th} = N_{tr}+\frac{1}{\alpha\tau_p\Gamma}
 ```
 
-## 2. Implementation & Code Overview
 
-The code is hosted publicly and can be accessed via the following repository:
-
-*   *Repository URL:* [boohann/Laser-Rate-Equations-Python](https://github.com)
-
-### Numerical Methods
-Because semiconductor laser physics operates across distinct time domains, the model sets a strict base time step (dt = 0.1 ps}). As a strict constraint, chosen time steps must be *approximately 100 times smaller* than the fastest active interaction timescale in the system to prevent numerical instability.
-
-The algorithm formats input parameters and feeds them directly into a pre-packaged high-level integrator loop. In Python, this is executed using the `scipy.integrate.ode` solver configured with the Backward Differentiation Formula (*BDF*) method via the `vode` driver. The underlying numerical solvers run on compiled frameworks written in low-level languages (C++/Fortran), allowing the simulation to execute quickly.
-
----
 
 ## 3. Code Architecture: Section-by-Section
 
