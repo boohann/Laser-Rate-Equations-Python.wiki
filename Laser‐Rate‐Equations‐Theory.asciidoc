@@ -1,14 +1,13 @@
 [!!!!!!!!!!!!!!!!PAGE UNDER CONSTRUCTION!!!!!!!!!!!!!!!!!!!!!!!!!!!!111]
 
-# Laser Rate Equations Theory Guide
+# Laser rate equations theory and guide
 
-This page covers the theoretical background, mathematical modeling framework, and code architecture details for the laser rate equation solver. This documentation provides a brief overview of the lumped 1D laser rate equations model used in the accompanying Python script.  This formulation does not take into account the longitudinal mode structure of the laser, and is best used to describe a single transverse and longitudinal mode device. Where the mirror loss and effective refractive index od the lasing mode is known.
+This page covers the theoretical background, mathematical modeling framework, and code architecture details for the accompanying Python laser rate equation script. The model is for a lumped 1D laser structure, not taking into account any local variations in the cavity. This formulation alse does not take into account the longitudinal mode structure of the laser, and is best used to describe a single transverse and longitudinal mode device, where the mirror loss and effective refractive index of the lasing mode are known. Despite the simplicity of the model it can be used to interpret laser device behaviour and make predictions about varying performance for input parameters.
 
 ---
 
-## 1. Introduction & Theoretical Background
+## 1. The laser rate equations
 
-### The Laser Rate-Equations Overview
 The laser rate equation models how the photon concentration, *$S$*, and the carrier concentration, *$N$*, in a semiconductor laser cavity evolves for a given injection current, *$I$*. The model consists of two coupled ordinary differential equations. One tracks the change in photon concentration, $\frac{dS}{dt}$, and the other tracks carrier concentration, $\frac{dN}{dt}$. Each individual term within these equations represents a rate of change quantified in units of $\text{cm}^3$ $\cdot$ $\text{s}^{-1}$. The system uses these specific rate equations to compute the dynamic state variables [1][2]:
 
 ```math
@@ -74,11 +73,11 @@ N_{th} = N_{tr}+\frac{1}{\alpha\tau_p\Gamma}
 What is not evident in the code is the 2D output matrix of $S(t)$ and $N(t)$, which is the sum of $S(t-1) + \frac{dS(t)}{dt}$ and $N(t-1) + \frac{dN(t)}{dt}$ for each time step of calculation. The unit of *$cm$* is used instead of *$m$* and *$\mu m$*, as keeping to one unit scale in the calculation reduces the chances of an error, even if it's not the typical scale for a parameter. 
 
 
-## 2. Code Architecture: Section-by-Section
+## 2. Code architecture: section-by-section
 
 The codebase is split into specific execution blocks:
 
-### 2.1 Library Registration
+### 2.1 Library registration
 Python requires explicit dependency setup at the very top of your script file:
 ```python
 from scipy.integrate import ode
@@ -86,19 +85,19 @@ import numpy as np
 import matplotlib.pyplot as plt
 ```
 
-### 2.2 Mode Selection
+### 2.2 Mode selection
 The script features an operational flag switch to toggle between two execution regimes:
 *   **Mode 0 (Dynamic Trace):** Runs the solver for a single static injection current over a timeline (typically up to \(1\text{ ns}\) or \(10^{-9}\text{ s}\)) to map out transient dynamics and relaxation oscillations.
 *   **Mode 1 (Steady-State L-I Curve):** Repeatedly calls the numerical solver across a stepped range of currents (e.g., \(0 \rightarrow 50\text{ mA}\)) to output stable Light-Current (\(L-I\)) curve values.
 
-### 2.3 Target Arrays & Configuration Data
+### 2.3 Target arrays & configuration data
 Empty lists are instantiated at the start of runtime to log the simulation data arrays (\(N\), \(S\), \(T\), \(N_{end}\), \(S_{end}\)) for downstream post-processing, saving, or visualization. Physical variables (\(q, V, \tau_n, g_0,\) etc.) are isolated in this block for effortless configuration management.
 
-### 2.4 Core Function Definitions
+### 2.4 Core function definitions
 *   `laser_rates(t, y, p)`: Encapsulates the differential rate equations (`dy` and `dy`) representing \(\frac{dN}{dt}\) and \(\frac{dS}{dt}\).
 *   `call_solv(x)`: Wraps the loop initialization routines to automate solver execution sequentially during swept-current analyses. Global variables update state limits continuously.
 
-### 2.5 The Integrator Loop
+### 2.5 The integrator loop
 The engine initializes time bounds (\(t_0=0, t_{end}=10^{-8}\text{ s}\)) and initial boundary value states (\(y_0 = [10^{16}, 0]\)). It then structures the operational loop parameters:
 ```python
 r = ode(laser_rates).set_integrator('vode', method='bdf')
@@ -111,12 +110,12 @@ while r.successful() and r.t + dt < tEnd:
 ```
 *Note: Do not alter the integrator driver or BDF configuration matrix unless absolutely necessary for numerical convergence.*
 
-### 2.6 Data Conversion & Visualization Output
+### 2.6 Data conversion & visualization output
 Transient data structures are converted from dynamic lists to 2D NumPy arrays for plotting. For the steady-state L-I curve output, the simulation window is extended to $10\text{ ns}$ to ensure the cavity settles past the relaxation oscillation, into a fully stable operating condition before power values are extracted. The scripts extract these endpoints and post-process photon concentrations into standard optical output power values ($mW$) and quantum efficiency factors.
 
 ---
 
-## 3. Extending the Model
+## 3. Extending the model
 
 This framework acts as a validation template. You can extend the parameter matrices or scale out the system to evaluate advanced laser designs by incorporating more complex models into this primary model baseline:
 
@@ -128,7 +127,7 @@ This framework acts as a validation template. You can extend the parameter matri
 
 ---
 
-### 4. Bibliography & References
+### 4. Bibliography & references
 1.  **Buus, J., M. Amann, and D. J. Blumenthal (2010).** *Fundamental Laser Diode Characteristics*. Wiley-IEEE Press, pp. 7–41. ISBN: 0471208167. DOI: 10.1109/9780470546758.ch2.
 2.  **Cartledge, J. C., and R. C. Srinivasan (1997).** "Extraction of DFB laser rate equation parameters for system simulation purposes". *Journal of Lightwave Technology*, Vol. 15, No. 5, pp. 852–860. ISSN: 1558-2213. DOI: 10.1109/50.580827.
 3.  **Agrawal, G. P. (2010).** *Fiber-Optic Communication Systems*. 4th ed., Wiley-Interscience, Chap. 3. ISBN: 9780470505120.
