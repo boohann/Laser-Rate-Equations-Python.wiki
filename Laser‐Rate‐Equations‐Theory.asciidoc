@@ -2,13 +2,11 @@
 
 # Laser Rate Equations Theory Guide
 
-This page covers the theoretical background, mathematical modeling framework, and code architecture details for the laser rate equation solver.
+This page covers the theoretical background, mathematical modeling framework, and code architecture details for the laser rate equation solver. This documentation provides a brief overview of the lumped 1D laser rate equations model used in the accompanying Python script.  This formulation does not take into account the longitudinal mode structure of the laser, and is best used to describe a single transverse and longitudinal mode device. Where the mirror loss and effective refractive index od the lasing mode is known.
 
 ---
 
 ## 1. Introduction & Theoretical Background
-
-This documentation provides a brief overview of the lumped 1D laser rate equations model used in the accompanying Python script. 
 
 ### The Laser Rate-Equations Overview
 The laser rate equation models how the photon concentration, *$S$*, and the carrier concentration, *$N$*, in a semiconductor laser cavity evolves for a given injection current, *$I$*. The model consists of two coupled ordinary differential equations. One tracks the change in photon concentration, $\frac{dS}{dt}$, and the other tracks carrier concentration, $\frac{dN}{dt}$. Each individual term within these equations represents a rate of change quantified in units of $\text{cm}^3$ $\cdot$ $\text{s}^{-1}$. The system uses these specific rate equations to compute the dynamic state variables [1][2]:
@@ -73,7 +71,7 @@ It is through the mirror loss equation that the cavity length and facet reflecti
 N_{th} = N_{tr}+\frac{1}{\alpha\tau_p\Gamma}
 ```
 
-What is not evident in the code is the 2D output matrix of $S(t)$ and $N(t)$, which is the sum of $S(t-1) + \frac{dS(t)}{dt}$ and $N(t-1) + \frac{dN(t)}{dt}$ for each time step of calculation. The unit of *$cm$* is used instead of *$m$* and *$\mu m$*, as keeping to one unit scale in the calculation reduces the chances of an error, even if it's not the typical scale for a parameter. This formulation does not take into account the longitudinal mode structure of the laser, and is best used to describe a single transverse and longitudinal mode device. Where the mirror loss and effective refractive index od the lasing mode is known.
+What is not evident in the code is the 2D output matrix of $S(t)$ and $N(t)$, which is the sum of $S(t-1) + \frac{dS(t)}{dt}$ and $N(t-1) + \frac{dN(t)}{dt}$ for each time step of calculation. The unit of *$cm$* is used instead of *$m$* and *$\mu m$*, as keeping to one unit scale in the calculation reduces the chances of an error, even if it's not the typical scale for a parameter. 
 
 
 ## 2. Code Architecture: Section-by-Section
