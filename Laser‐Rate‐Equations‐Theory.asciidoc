@@ -128,7 +128,8 @@ This framework acts as a validation template. You can extend the parameter matri
 ---
 
 ### 4. Bibliography & references
-1.  **Buus, J., M. Amann, and D. J. Blumenthal (2010).** *Fundamental Laser Diode Characteristics*. Wiley-IEEE Press, pp. 7–41. ISBN: 0471208167. DOI: 10.1109/9780470546758.ch2.
+1. **Boohan, N. D., (2017).** **"On-chip integration of lasers with photodetectors"**  NUI, 2017 at Department of Physics, UCC.).
+1.  **Buus, J., M. Amann, and D. J. Blumenthal (2010).** *"Fundamental Laser Diode Characteristics"*. Wiley-IEEE Press, pp. 7–41. ISBN: 0471208167. DOI: 10.1109/9780470546758.ch2.
 2.  **Cartledge, J. C., and R. C. Srinivasan (1997).** "Extraction of DFB laser rate equation parameters for system simulation purposes". *Journal of Lightwave Technology*, Vol. 15, No. 5, pp. 852–860. ISSN: 1558-2213. DOI: 10.1109/50.580827.
 3.  **Agrawal, G. P. (2010).** *Fiber-Optic Communication Systems*. 4th ed., Wiley-Interscience, Chap. 3. ISBN: 9780470505120.
 4.  **Bernard, M. G. A., and G. Duraffourg (1961).** "Laser conditions in semiconductors". *Physica Status Solidi (b)*, Vol. 1, No. 7, pp. 699–703. DOI: 10.1002/pssb.19610010703.
