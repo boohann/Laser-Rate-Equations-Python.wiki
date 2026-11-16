@@ -11,7 +11,7 @@ This page covers the theoretical background, mathematical modeling framework, an
 This documentation provides a brief overview of the lumped 1D laser rate equations model used in the accompanying Python script. 
 
 ### The Laser Rate-Equations Overview
-The laser rate equation models how photon concentration, *$S$*, and carrier concentration, *$N$*, inside a semiconductor laser cavity evolve for a given injection current, *$I$*. The model consists of two coupled Ordinary Differential Equations (ODEs). One tracks the change in photon concentration, $\frac{dS}{dt}$, and the other tracks carrier concentration, $\frac{dN}{dt}$. Each individual term within these equations represents a rate of change quantified in units of $\text{cm}^3$ $\cdot$ $\text{s}^{-1}$. The system uses these specific rate equations to compute the dynamic state variables [1][2]:
+The laser rate equation models how the photon concentration, *$S$*, and the carrier concentration, *$N$*, in a semiconductor laser cavity evolves for a given injection current, *$I$*. The model consists of two coupled ordinary differential equations. One tracks the change in photon concentration, $\frac{dS}{dt}$, and the other tracks carrier concentration, $\frac{dN}{dt}$. Each individual term within these equations represents a rate of change quantified in units of $\text{cm}^3$ $\cdot$ $\text{s}^{-1}$. The system uses these specific rate equations to compute the dynamic state variables [1][2]:
 
 ```math
 \frac{dN(t)}{dt} = \frac{I(t)}{qV} - \frac{N(t)}{\tau_n} - g_0(N(t) - N_{th})\frac{1}{1 + \epsilon S(t)}S(t)
@@ -73,7 +73,7 @@ It is through the mirror loss equation that the cavity length and facet reflecti
 N_{th} = N_{tr}+\frac{1}{\alpha\tau_p\Gamma}
 ```
 
-What is not evident in the code is the 2D output matrix of $S(t)$ and $N(t)$, which is the sum of $S(t-1) + \frac{dS(t)}{dt}$ and $N(t-1) + \frac{dN(t)}{dt}$ for each time step of calculation. The unit of *$cm$* is used instead of *$m$* and *$\mu m$*, as keeping to one unit scale in the calculation reduces the chances of an error, even if it's not the typical scale for a parameter. This formulation is also not taking into account the longitudinal mode structure of the laser.
+What is not evident in the code is the 2D output matrix of $S(t)$ and $N(t)$, which is the sum of $S(t-1) + \frac{dS(t)}{dt}$ and $N(t-1) + \frac{dN(t)}{dt}$ for each time step of calculation. The unit of *$cm$* is used instead of *$m$* and *$\mu m$*, as keeping to one unit scale in the calculation reduces the chances of an error, even if it's not the typical scale for a parameter. This formulation does not take into account the longitudinal mode structure of the laser, and is best used to describe a single transverse and longitudinal mode device. Where the mirror loss and effective refractive index od the lasing mode is known.
 
 
 ## 2. Code Architecture: Section-by-Section
@@ -114,21 +114,19 @@ while r.successful() and r.t + dt < tEnd:
 *Note: Do not alter the integrator driver or BDF configuration matrix unless absolutely necessary for numerical convergence.*
 
 ### 2.6 Data Conversion & Visualization Output
-Transient data structures are converted from dynamic lists to 2D NumPy arrays for plotting. For the steady-state L-I curve output, the simulation window is extended up to $10\text{ ns}$ to ensure the cavity settles past transient behaviors, into a fully stable operating condition before power values are extracted. The scripts extract these endpoints and post-process photon concentrations into standard optical output power values ($mW$) and quantum efficiency factors.
+Transient data structures are converted from dynamic lists to 2D NumPy arrays for plotting. For the steady-state L-I curve output, the simulation window is extended to $10\text{ ns}$ to ensure the cavity settles past the relaxation oscillation, into a fully stable operating condition before power values are extracted. The scripts extract these endpoints and post-process photon concentrations into standard optical output power values ($mW$) and quantum efficiency factors.
 
 ---
 
 ## 3. Extending the Model
 
-The base framework acts as a validation baseline template. You can extend the parameter matrices or scale out the system to evaluate advanced laser designs by substituting higher-order architectures into the primary derivative functions:
+This framework acts as a validation template. You can extend the parameter matrices or scale out the system to evaluate advanced laser designs by incorporating more complex models into this primary model baseline:
 
-*   Multi-population equations (e.g., separate carrier states).
+*   Multiple-mode equations, e.g., separate photon states each representing a longitudinal cavity mode.
 
-*   Spatially resolved multi-segment architectures.
+*   Spatially resolved multi-segment architectures, travelling-wave models (TWM).
 
-*   Traveling-Wave Models (TWM).
-
-*   Scattering Matrix Methods (SMM) to characterize advanced Distributed Feedback (DFB) or complex laser behaviors.
+*   Transfer/scattering matrix methods (TMM/SMM) to characterise advanced mirror structures, feeding the outputs of this model into the rate eqation model via the modal threshold loss.
 
 ---
 
