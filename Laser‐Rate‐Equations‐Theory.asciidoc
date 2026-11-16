@@ -2,13 +2,13 @@
 
 # Laser rate equations theory and guide
 
-This page covers the theoretical background, mathematical modeling framework, and code architecture details for the accompanying Python laser rate equation script. The model is for a lumped 1D laser structure, not taking into account any local variations in the cavity. This formulation alse does not take into account the longitudinal mode structure of the laser, and is best used to describe a single transverse and longitudinal mode device, where the mirror loss and effective refractive index of the lasing mode are known. Despite the simplicity of the model it can be used to interpret laser device behaviour and make predictions about varying performance for input parameters.
+This page covers the theoretical background, mathematical modeling framework, and code architecture details for the accompanying Python laser rate equation script. The model is for a lumped 1D laser structure, not taking into account any local variations in the cavity. This formulation alse does not take into account the longitudinal mode structure of the laser, and is best used to describe a single transverse and longitudinal mode device, where the mirror loss and effective refractive index of the lasing mode are known. Despite the simplicity of the model it can be used to interpret laser device behaviour and make predictions about varying performance for input parameters [1].
 
 ---
 
 ## 1. The laser rate equations
 
-The laser rate equation models how the photon concentration, *$S$*, and the carrier concentration, *$N$*, in a semiconductor laser cavity evolves for a given injection current, *$I$*. The model consists of two coupled ordinary differential equations. One tracks the change in photon concentration, $\frac{dS}{dt}$, and the other tracks carrier concentration, $\frac{dN}{dt}$. Each individual term within these equations represents a rate of change quantified in units of $\text{cm}^3$ $\cdot$ $\text{s}^{-1}$. The system uses these specific rate equations to compute the dynamic state variables [1][2]:
+The laser rate equation models how the photon concentration, *$S$*, and the carrier concentration, *$N$*, in a semiconductor laser cavity evolves for a given injection current, *$I$*. The model consists of two coupled ordinary differential equations. One tracks the change in photon concentration, $\frac{dS}{dt}$, and the other tracks carrier concentration, $\frac{dN}{dt}$. Each individual term within these equations represents a rate of change quantified in units of $\text{cm}^3$ $\cdot$ $\text{s}^{-1}$. The system uses these specific rate equations to compute the dynamic state variables [2][3]:
 
 ```math
 \frac{dN(t)}{dt} = \frac{I(t)}{qV} - \frac{N(t)}{\tau_n} - g_0(N(t) - N_{th})\frac{1}{1 + \epsilon S(t)}S(t)
@@ -63,7 +63,7 @@ Where the parameters represent:
 * $c$ is the speed of light $cm\cdot s^{-1}$
 
 It is through the mirror loss equation that the cavity length and facet reflectivity can be introduced into the 1D lumped model.
-*$N_{th}$* is the threshold carrier density [3][4], and can be derived from the transparency carrier density, *$N_{tr}$*:
+*$N_{th}$* is the threshold carrier density [4][5], and can be derived from the transparency carrier density, *$N_{tr}$*:
 
 
 ```math
@@ -123,16 +123,16 @@ This framework acts as a validation template. You can extend the parameter matri
 
 *   Spatially resolved multi-segment architectures, travelling-wave models (TWM).
 
-*   Transfer/scattering matrix methods (TMM/SMM) to characterise advanced mirror structures, feeding the outputs of this model into the rate eqation model via the modal threshold loss.
+*   Transfer/scattering matrix methods (TMM/SMM) to characterise advanced mirror structures, feeding the outputs of this model into the rate equation model via the modal threshold loss.
 
 ---
 
 ### 4. Bibliography & references
-1. **Boohan, N. D., (2017).** **"On-chip integration of lasers with photodetectors"**  NUI, 2017 at Department of Physics, UCC.).
-1.  **Buus, J., M. Amann, and D. J. Blumenthal (2010).** *"Fundamental Laser Diode Characteristics"*. Wiley-IEEE Press, pp. 7–41. ISBN: 0471208167. DOI: 10.1109/9780470546758.ch2.
-2.  **Cartledge, J. C., and R. C. Srinivasan (1997).** "Extraction of DFB laser rate equation parameters for system simulation purposes". *Journal of Lightwave Technology*, Vol. 15, No. 5, pp. 852–860. ISSN: 1558-2213. DOI: 10.1109/50.580827.
-3.  **Agrawal, G. P. (2010).** *Fiber-Optic Communication Systems*. 4th ed., Wiley-Interscience, Chap. 3. ISBN: 9780470505120.
-4.  **Bernard, M. G. A., and G. Duraffourg (1961).** "Laser conditions in semiconductors". *Physica Status Solidi (b)*, Vol. 1, No. 7, pp. 699–703. DOI: 10.1002/pssb.19610010703.
+1. **Boohan, N. D. (2017).** "On-chip integration of lasers with photodetectors". Department of Physics, University College Cork.
+2.  **Buus, J., M. Amann, and D. J. Blumenthal (2010).** "Fundamental Laser Diode Characteristics". Wiley-IEEE Press, pp. 7–41. ISBN: 0471208167. DOI: 10.1109/9780470546758.ch2.
+3.  **Cartledge, J. C., and R. C. Srinivasan (1997).** "Extraction of DFB laser rate equation parameters for system simulation purposes". Journal of Lightwave Technology, Vol. 15, No. 5, pp. 852–860. ISSN: 1558-2213. DOI: 10.1109/50.580827.
+4.  **Agrawal, G. P. (2010).** "Fiber-Optic Communication Systems". 4th ed., Wiley-Interscience, Chap. 3. ISBN: 9780470505120.
+5.  **Bernard, M. G. A., and G. Duraffourg (1961).** "Laser conditions in semiconductors". Physica Status Solidi (b), Vol. 1, No. 7, pp. 699–703. DOI: 10.1002/pssb.19610010703.
 
 
 
