@@ -2,7 +2,7 @@
 
 # Laser Rate Equations Theory Guide
 
-This page covers the theoretical background, mathematical modeling framework, and code architecture details for the laser rate-equation solver.
+This page covers the theoretical background, mathematical modeling framework, and code architecture details for the laser rate equation solver.
 
 ---
 
