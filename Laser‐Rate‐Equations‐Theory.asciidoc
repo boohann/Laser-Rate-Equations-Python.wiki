@@ -69,7 +69,7 @@ It is through the mirror loss equation that the cavity length and facet reflecti
 
 
 ```math
-N_{th} = N_{tr}+\frac{1}{\Gamma\alpha\tau_p}
+N_{th} = N_{tr}+\frac{1}{\Gamma\alpha\tau_p}.
 ```
 
 What is not evident in the code is the 2D output matrix of $S(t)$ and $N(t)$, which is the sum of $S(t-1) + \frac{dS(t)}{dt}$ and $N(t-1) + \frac{dN(t)}{dt}$ for each time step of calculation. The unit of *$cm$* is used instead of *$m$* and *$\mu m$*, as keeping to one unit scale in the calculation reduces the chances of an error, even if it's not the typical scale for a parameter. 
