@@ -36,16 +36,16 @@ pip install numpy scipy matplotlib
 
 The script acts as a dual-regime solver configured via an internal flag variable. Open the main script file and locate the configuration section at the top.
 
-### Regime 1: Dynamic Transient Simulation
+### Regime 1: Dynamic transient simulation
 To view transient behaviors, relaxation oscillations, and time-dependent carrier profiles:
 1. Open the script and set `Mode = 0` inside the `### Mode select ###` segment.
 2. Run the script from your terminal:
    ```bash
    python laser_rate_equations.py
    ```
-3. **Expected Output:** A window displaying two subplots tracing **Carrier Concentration** and **Photon Concentration** over a transient timeline window up to \(1\text{ ns}\) (\(10^{-9}\text{ s}\)).
+3. **Expected Output:** A window displaying two subplots tracing **Carrier Concentration** and **Photon Concentration** over a transient timeline window up to $2.5\text{ns}$.
 
-### Regime 2: Steady-State L-I Characteristics
+### Regime 2: steady state L-I characteristics
 To compute and map the stable operating power limits against variable input injection currents:
 1. Set `Mode = 1` inside the script configuration header.
 2. Execute the script:
