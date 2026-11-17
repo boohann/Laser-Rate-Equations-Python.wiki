@@ -100,7 +100,7 @@ Empty lists are instantiated at the start of runtime to log the simulation data 
 *   `call_solv(x)`: Wraps the loop initialization routines to automate solver execution sequentially during swept-current analyses. Global variables update state limits continuously.
 
 ### 2.5 The integrator loop
-The engine initializes time bounds ($t_0=0$, $t_{end}$=1$0^{-8}$\text{ s}) and initial boundary value states ($y_0$ = [$10^{16}$, $0.0$]). It then structures the operational loop parameters:
+The engine initializes time bounds ($t_0=0$, $t_{end}$ = $10^{-8}$ $\text{s}$) and initial boundary value states ($y_0$ = [$10^{16}$, $0.0$]). It then structures the operational loop parameters:
 ```python
 r = ode(laser_rates).set_integrator('vode', method='bdf')
 r.set_f_params(p).set_initial_value(y0, t0)
