@@ -88,12 +88,12 @@ import matplotlib.pyplot as plt
 ### 2.2 Mode selection
 The script features an operational flag switch to toggle between two execution regimes:
 
-*    **Mode 0 (Dynamic Trace):** Runs the solver for a single static injection current over a timeline (typically up to $1\text{ns}$) to map out transient dynamics and relaxation oscillations.
+*    **Mode 0, dynamic trace:** Returns the evolving transient dynamics and relaxation oscillations for a single static injection current. A typical timeline would be $2.5\text{ns}$ for the carriers and photons to reach a steady state.
 
-*    **Mode 1 (Steady-State L-I Curve):** Repeatedly calls the numerical solver across a stepped range of currents (e.g. $0 \rightarrow 100\text{mA}$) to output stable Light-Current ($L-I$) curve values.
+*    **Mode 1, steady state L-I curve:** Repeatedly calls the numerical solver across a stepped range of injection currents (e.g. $0 \rightarrow 100\text{mA}$) to output stable light-current ($L-I$) curve values.
 
 ### 2.3 Target arrays & configuration data
-Empty lists are instantiated at the start of runtime to log the simulation data arrays $N$, $S$, $t$, $N_{end}$, $S_{end}$ for downstream post-processing, saving, or visualization. Physical variables ($q$, $V$, $tau_n$, $g_0$, etc.) are isolated in this block for configuration management.
+Empty lists are instantiated at the start of runtime to log the simulation data arrays $N$, $S$, time $t$, steady state carrier and photon concentration $N_{end}$, $S_{end}$ for downstream post-processing, saving, or visualization. Physical variables ($q$, $V$, $tau_n$, $g_0$, etc.) are isolated in this block for configuration management.
 
 ### 2.4 Core function definitions
 *   `laser_rates(t, y, p)`: Encapsulates the differential rate equations (`dy` and `dy`) representing $\frac{dS}{dt}$ and $\frac{dN}{dt}$.
@@ -110,7 +110,7 @@ while r.successful() and r.t + dt < tEnd:
     Y.append(r.y)
     T.append(r.t)
 ```
-*Note: Do not alter the integrator driver or BDF configuration matrix unless absolutely necessary for numerical convergence.*
+*Note: Do not alter the integrator driver or BDF configuration matrix unless necessary for numerical convergence.*
 
 ### 2.6 Data conversion & visualization output
 Transient data structures are converted from dynamic lists to 2D NumPy arrays for plotting. For the steady-state L-I curve output, the simulation window is extended to $10\text{ ns}$ to ensure the cavity settles past the relaxation oscillation, into a fully stable operating condition before power values are extracted. The scripts extract these endpoints and post-process photon concentrations into standard optical output power values ($mW$) and quantum efficiency factors.
